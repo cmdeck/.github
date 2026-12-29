@@ -24,10 +24,10 @@ Everything around the microkernel is organized into three module types:
 
 - **`*.drv`** — dynamically loadable ELF64 hardware drivers with mandatory Ed25519 cryptographic signatures (`DRVSIG01`), per-page `W^X`, `RELRO`, and guard pages.
 - **`*.app`** — isolated user-space executables (Ring-3 ELF64 PIE) communicating via syscalls and IPC.
-- **`*.nk`** — application scripts and interactive panels written in [`NumKit`](https://github.com/numkit) for rapid automation, numerical computing, and UI.
+- **`*.nk`** — application scripts and interactive panels written in [`numkit`](https://github.com/numkit) for rapid automation, numerical computing, and UI.
 
 Two interactive workspaces are available side by side (`Ctrl+Alt+F1` / `Ctrl+Alt+F2`):
-1. **`TTY2` — Command Deck**: an immediate-mode graphical desktop shell powered by [`GuiKit`](https://github.com/guikit) for launching applications, scripts, drivers, and inspecting system state.
+1. **`TTY2` — Command Deck**: an immediate-mode graphical desktop shell powered by [`guikit`](https://github.com/guikit) for launching applications, scripts, drivers, and inspecting system state.
 2. **`TTY1` — Framebuffer Console**: a fast text console with a built-in command shell and live system logs.
 
 An integrated JSON-RPC server on port `:7777` with LAN UDP discovery provides remote control and atomic over-the-air (OTA) updates.
