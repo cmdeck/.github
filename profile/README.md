@@ -24,7 +24,7 @@ Everything around the microkernel is organized into three module types:
 
 - **`*.drv`** — dynamically loadable ELF64 hardware drivers with mandatory Ed25519 cryptographic signatures (`DRVSIG01`), per-page `W^X`, `RELRO`, and guard pages.
 - **`*.app`** — isolated user-space executables (Ring-3 ELF64 PIE) communicating via syscalls and IPC.
-- **`*.nk`** — application scripts and interactive panels written in [`numkit`](https://github.com/numkit) for rapid automation, numerical computing, and UI.
+- **`*.m`** — system scripts and interactive numerical computing powered by [`numkit`](https://github.com/numkit) (`m_lang`).
 
 Two interactive workspaces are available side by side (`Ctrl+Alt+F1` / `Ctrl+Alt+F2`):
 1. **`TTY2` — Command Deck**: an immediate-mode graphical desktop shell powered by [`guikit`](https://github.com/guikit) for launching applications, scripts, drivers, and inspecting system state.
@@ -42,7 +42,7 @@ An integrated JSON-RPC server on port `:7777` with LAN UDP discovery provides re
 | [`cmdeck/drivers`](https://github.com/cmdeck/drivers) | Built-in and loadable `*.drv` drivers: USB (`xHCI`, Mass Storage, HID, Audio, Ethernet), `NVMe` / `VMD` / `AHCI`, networking (`Intel`, `Realtek`, `VirtIO`), `I2C-HID` touchpads, displays & GPUs (`Intel Xe`, `AMD`, `VirtIO-GPU`, `RPi`, `Rockchip/Mali`), and `HD Audio` |
 | [`cmdeck/sdk`](https://github.com/cmdeck/sdk) | Pure Ring-3 C++20 user-space SDK and CMake helpers (`cmdeck_add_app`) for building `*.app` executables |
 | [`cmdeck/shell`](https://github.com/cmdeck/shell) | **Command Deck** graphical shell (`TTY2`), interactive text console (`TTY1`), and remote JSON-RPC / atomic OTA server (`:7777`) |
-| [`cmdeck/apps`](https://github.com/cmdeck/apps) | First-party user-space `*.app` programs and `*.nk` scripts |
+| [`cmdeck/apps`](https://github.com/cmdeck/apps) | First-party user-space `*.app` programs and `*.m` scripts |
 | [`cmdeck/bundle`](https://github.com/cmdeck/bundle) | Unified workspace, CMake superbuild, host test suite, and developer tools (`cmdeck_sign`, `cmdeck_mkusb`, `cmdeck_ctl`) |
 
 ---
